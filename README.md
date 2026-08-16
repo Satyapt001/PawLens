@@ -1,2 +1,2 @@
 # PawLens
-CNN based image classificatioin.
+CNN based image classification.
