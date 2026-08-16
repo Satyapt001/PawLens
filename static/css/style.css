@@ -1,0 +1,1085 @@
+/* =========================================================
+   Variables
+========================================================= */
+
+:root {
+
+    --background: #f6f6f4;
+
+    --surface: #ffffff;
+
+    --surface-soft: #fafafa;
+
+    --text: #18181b;
+
+    --text-secondary: #71717a;
+
+    --text-light: #a1a1aa;
+
+    --border: #e4e4e7;
+
+    --border-dark: #d4d4d8;
+
+    --accent: #18181b;
+
+    --success: #16a34a;
+
+    --danger: #dc2626;
+
+    --radius-large: 20px;
+
+    --radius-medium: 15px;
+
+    --radius-small: 11px;
+
+    --shadow:
+        0 18px 50px rgba(0, 0, 0, 0.055);
+}
+
+
+/* =========================================================
+   Reset
+========================================================= */
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+
+html {
+
+    scroll-behavior: smooth;
+}
+
+
+body {
+
+    min-height: 100vh;
+
+    background: var(--background);
+
+    color: var(--text);
+
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+
+button,
+input {
+
+    font: inherit;
+}
+
+
+/* =========================================================
+   Main Container
+========================================================= */
+
+.app {
+
+    width: min(
+        1080px,
+        calc(100% - 40px)
+    );
+
+    margin: 0 auto;
+
+    padding: 32px 0 28px;
+}
+
+
+/* =========================================================
+   Header
+========================================================= */
+
+.header {
+
+    display: flex;
+
+    align-items: center;
+
+    margin-bottom: 62px;
+}
+
+
+.logo {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    color: var(--text);
+
+    text-decoration: none;
+}
+
+
+.logo-mark {
+
+    width: 38px;
+
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 11px;
+
+    background: var(--accent);
+
+    color: #ffffff;
+
+    font-size: 15px;
+
+    font-weight: 700;
+}
+
+
+.logo-text {
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    letter-spacing: -0.3px;
+}
+
+
+/* =========================================================
+   Hero Heading
+========================================================= */
+
+.hero-heading {
+
+    margin-bottom: 30px;
+
+    text-align: center;
+}
+
+
+.section-label {
+
+    display: inline-block;
+
+    margin-bottom: 12px;
+
+    color: var(--text-secondary);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+}
+
+
+.hero-heading h1 {
+
+    font-size: clamp(
+        38px,
+        6vw,
+        56px
+    );
+
+    line-height: 1;
+
+    letter-spacing: -2.5px;
+
+    font-weight: 750;
+}
+
+
+.hero-heading p {
+
+    margin-top: 15px;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   Main Workspace
+========================================================= */
+
+.workspace {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    gap: 18px;
+
+    align-items: stretch;
+}
+
+
+/* =========================================================
+   Panels
+========================================================= */
+
+.panel {
+
+    min-width: 0;
+
+    padding: 25px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-large);
+
+    box-shadow: var(--shadow);
+}
+
+
+/* =========================================================
+   Panel Heading
+========================================================= */
+
+.panel-heading {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+    margin-bottom: 23px;
+}
+
+
+.panel-number {
+
+    flex-shrink: 0;
+
+    width: 27px;
+
+    height: 27px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+
+    color: var(--text-secondary);
+
+    font-size: 9px;
+
+    font-weight: 700;
+}
+
+
+.panel-heading h2 {
+
+    font-size: 17px;
+
+    line-height: 1.2;
+
+    font-weight: 650;
+}
+
+
+.panel-heading p {
+
+    margin-top: 4px;
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   Upload Area
+========================================================= */
+
+.upload-area {
+
+    min-height: 285px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 28px;
+
+    border: 1.5px dashed var(--border-dark);
+
+    border-radius: var(--radius-medium);
+
+    background: var(--surface-soft);
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.upload-area:hover,
+.upload-area.dragover {
+
+    border-color: #a1a1aa;
+
+    background: #f7f7f7;
+}
+
+
+.upload-area:active {
+
+    transform: scale(0.995);
+}
+
+
+.upload-icon {
+
+    width: 46px;
+
+    height: 46px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin-bottom: 15px;
+
+    border-radius: 50%;
+
+    background: #eeeeef;
+
+    color: var(--text);
+
+    font-size: 22px;
+}
+
+
+.upload-area strong {
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+
+.upload-area span {
+
+    margin-top: 5px;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+}
+
+
+.upload-area small {
+
+    margin-top: 14px;
+
+    color: var(--text-light);
+
+    font-size: 9px;
+
+    letter-spacing: 0.4px;
+}
+
+
+/* =========================================================
+   Preview
+========================================================= */
+
+.preview {
+
+    display: none;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 12px;
+
+    padding: 9px;
+
+    background: var(--surface-soft);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-small);
+}
+
+
+.preview.visible {
+
+    display: flex;
+}
+
+
+.preview img {
+
+    width: 56px;
+
+    height: 56px;
+
+    flex-shrink: 0;
+
+    object-fit: cover;
+
+    border-radius: 8px;
+}
+
+
+.preview-details {
+
+    min-width: 0;
+
+    flex: 1;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 8px;
+}
+
+
+.file-name {
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    color: var(--text);
+
+    font-size: 11px;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+
+.remove-button {
+
+    border: 0;
+
+    background: transparent;
+
+    color: var(--text-secondary);
+
+    cursor: pointer;
+
+    font-size: 10px;
+}
+
+
+.remove-button:hover {
+
+    color: var(--danger);
+}
+
+
+/* =========================================================
+   Analyze Button
+========================================================= */
+
+.analyze-button {
+
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    margin-top: 12px;
+
+    padding: 13px 18px;
+
+    border: 0;
+
+    border-radius: var(--radius-small);
+
+    background: var(--accent);
+
+    color: #ffffff;
+
+    cursor: pointer;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.15s ease;
+}
+
+
+.analyze-button:hover {
+
+    opacity: 0.88;
+}
+
+
+.analyze-button:active {
+
+    transform: scale(0.99);
+}
+
+
+.analyze-button:disabled {
+
+    opacity: 0.55;
+
+    cursor: not-allowed;
+}
+
+
+.arrow {
+
+    font-size: 16px;
+}
+
+
+/* =========================================================
+   Error
+========================================================= */
+
+.error {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+    margin-top: 13px;
+
+    padding: 12px 13px;
+
+    border: 1px solid #fecaca;
+
+    border-radius: var(--radius-small);
+
+    background: #fef2f2;
+
+    color: var(--danger);
+
+    font-size: 11px;
+}
+
+
+.error span {
+
+    color: #7f1d1d;
+
+    line-height: 1.4;
+}
+
+
+/* =========================================================
+   Empty Analysis State
+========================================================= */
+
+.analysis-panel {
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+.empty-analysis {
+
+    flex: 1;
+
+    min-height: 365px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 30px;
+
+    text-align: center;
+}
+
+
+.empty-icon {
+
+    width: 46px;
+
+    height: 46px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin-bottom: 17px;
+
+    border-radius: 50%;
+
+    background: #f1f1f2;
+
+    color: var(--text-secondary);
+
+    font-size: 18px;
+}
+
+
+.empty-analysis h2 {
+
+    font-size: 15px;
+
+    font-weight: 600;
+}
+
+
+.empty-analysis p {
+
+    max-width: 250px;
+
+    margin-top: 8px;
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   Analyzed Image
+========================================================= */
+
+.analyzed-image {
+
+    width: 100%;
+
+    height: 285px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    overflow: hidden;
+
+    border-radius: var(--radius-medium);
+
+    background: #f1f1f2;
+}
+
+
+.analyzed-image img {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+    object-fit: contain;
+}
+
+
+/* =========================================================
+   Prediction
+========================================================= */
+
+.prediction-area {
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-top: 20px;
+}
+
+
+.prediction span,
+.confidence span {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--text-secondary);
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.1px;
+}
+
+
+.prediction h3 {
+
+    font-size: 32px;
+
+    line-height: 1;
+
+    letter-spacing: -1px;
+}
+
+
+.confidence {
+
+    text-align: right;
+}
+
+
+.confidence strong {
+
+    font-size: 20px;
+
+    letter-spacing: -0.4px;
+}
+
+
+/* =========================================================
+   Confidence Progress
+========================================================= */
+
+.progress-container {
+
+    margin-top: 17px;
+}
+
+
+.confidence-progress {
+
+    width: 100%;
+
+    height: 5px;
+
+    display: block;
+
+    border: 0;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    appearance: none;
+
+    background: #e4e4e7;
+}
+
+
+.confidence-progress::-webkit-progress-bar {
+
+    background: #e4e4e7;
+
+    border-radius: 20px;
+}
+
+
+.confidence-progress::-webkit-progress-value {
+
+    background: var(--accent);
+
+    border-radius: 20px;
+}
+
+
+.confidence-progress::-moz-progress-bar {
+
+    background: var(--accent);
+
+    border-radius: 20px;
+}
+
+
+/* =========================================================
+   Model Details
+========================================================= */
+
+.model-details {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 1px;
+
+    margin-top: 18px;
+
+    overflow: hidden;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-small);
+
+    background: var(--border);
+}
+
+
+.model-details > div {
+
+    padding: 12px 8px;
+
+    background: var(--surface-soft);
+
+    text-align: center;
+}
+
+
+.model-details span {
+
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: var(--text-secondary);
+
+    font-size: 8px;
+
+    letter-spacing: 0.8px;
+}
+
+
+.model-details strong {
+
+    display: block;
+
+    font-size: 10px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   Analyze Another Button
+========================================================= */
+
+.another-button {
+
+    display: block;
+
+    margin-top: 13px;
+
+    padding: 11px;
+
+    border: 1px solid var(--border-dark);
+
+    border-radius: var(--radius-small);
+
+    color: var(--text);
+
+    text-align: center;
+
+    text-decoration: none;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+.another-button:hover {
+
+    background: var(--surface-soft);
+
+    border-color: #a1a1aa;
+}
+
+
+/* =========================================================
+   Footer
+========================================================= */
+
+footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    padding-top: 22px;
+
+    color: var(--text-light);
+
+    font-size: 9px;
+}
+
+
+.footer-dot {
+
+    color: #d4d4d8;
+}
+
+
+/* =========================================================
+   Responsive
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .app {
+
+        width: min(
+            720px,
+            calc(100% - 24px)
+        );
+    }
+
+
+    .workspace {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    .upload-area,
+    .empty-analysis {
+
+        min-height: 220px;
+    }
+
+
+    .analyzed-image {
+
+        height: 320px;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .app {
+
+        width: calc(100% - 20px);
+
+        padding-top: 22px;
+    }
+
+
+    .header {
+
+        margin-bottom: 45px;
+    }
+
+
+    .hero-heading h1 {
+
+        font-size: 38px;
+
+        letter-spacing: -1.8px;
+    }
+
+
+    .hero-heading p {
+
+        font-size: 12px;
+    }
+
+
+    .panel {
+
+        padding: 18px;
+    }
+
+
+    .upload-area {
+
+        min-height: 200px;
+    }
+
+
+    .analyzed-image {
+
+        height: 260px;
+    }
+
+
+    .prediction-area {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+
+    .confidence {
+
+        text-align: left;
+    }
+
+
+    .model-details {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    .model-details > div {
+
+        padding: 10px;
+    }
+
+}

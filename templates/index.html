@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="PawLens - Cat and Dog image recognition"
+    >
+
+    <title>PawLens</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+    <main class="app">
+
+        <!-- =====================================================
+             Header
+        ====================================================== -->
+
+        <header class="header">
+
+            <a href="/" class="logo">
+
+                <span class="logo-mark">
+                    P
+                </span>
+
+                <span class="logo-text">
+                    PawLens
+                </span>
+
+            </a>
+
+        </header>
+
+
+        <!-- =====================================================
+             Hero
+        ====================================================== -->
+
+        <section class="hero-heading">
+
+            <h3>upload an image to analyse</h3>
+
+        </section>
+
+
+        <!-- =====================================================
+             Main Workspace
+        ====================================================== -->
+
+        <section
+            class="workspace
+            {% if prediction %}has-result{% endif %}"
+        >
+
+
+            <!-- =================================================
+                 Upload Panel
+            ================================================== -->
+
+            <div class="panel upload-panel">
+
+                <div class="panel-heading">
+
+                    <span class="panel-number">
+                        01
+                    </span>
+
+                    <div>
+
+                        <h2>
+                            Upload
+                        </h2>
+
+                        <p>
+                            Choose an image to analyze.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <form
+                    action="/"
+                    method="POST"
+                    enctype="multipart/form-data"
+                    id="uploadForm"
+                >
+
+                    <!-- Upload Area -->
+
+                    <label
+                        for="image"
+                        class="upload-area"
+                        id="uploadArea"
+                    >
+
+                        <div class="upload-icon">
+                            ↑
+                        </div>
+
+                        <strong>
+                            Drop your image here
+                        </strong>
+
+                        <span>
+                            or click to browse
+                        </span>
+
+                        <small>
+                            JPG · JPEG · PNG · WEBP · BMP
+                        </small>
+
+                        <input
+                            type="file"
+                            id="image"
+                            name="image"
+                            accept=".jpg,.jpeg,.png,.webp,.bmp"
+                            hidden
+                            required
+                        >
+
+                    </label>
+
+
+                    <!-- Selected Image Preview -->
+
+                    <div
+                        class="preview"
+                        id="previewContainer"
+                    >
+
+                        <img
+                            id="imagePreview"
+                            src=""
+                            alt="Selected image preview"
+                        >
+
+                        <div class="preview-details">
+
+                            <span
+                                id="fileName"
+                                class="file-name"
+                            >
+                            </span>
+
+                            <button
+                                type="button"
+                                id="removeImage"
+                                class="remove-button"
+                            >
+                                Remove
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Analyze Button -->
+
+                    <button
+                        type="submit"
+                        class="analyze-button"
+                        id="predictButton"
+                    >
+
+                        <span>
+                            Analyze Image
+                        </span>
+
+                        <span class="arrow">
+                            →
+                        </span>
+
+                    </button>
+
+                </form>
+
+
+                <!-- Error -->
+
+                {% if error %}
+
+                <div class="error">
+
+                    <strong>
+                        Unable to analyze image
+                    </strong>
+
+                    <span>
+                        {{ error }}
+                    </span>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- =================================================
+                 Analysis Panel
+            ================================================== -->
+
+            <div class="panel analysis-panel">
+
+                {% if prediction %}
+
+                    <div class="panel-heading">
+
+                        <span class="panel-number">
+                            02
+                        </span>
+
+                        <div>
+
+                            <h2>
+                                Analysis
+                            </h2>
+
+                            <p>
+                                Model prediction and confidence.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Analyzed Image -->
+
+                    {% if image_path %}
+
+                    <div class="analyzed-image">
+
+                        <img
+                            src="{{ url_for('static', filename=image_path) }}"
+                            alt="Analyzed image"
+                        >
+
+                    </div>
+
+                    {% endif %}
+
+
+                    <!-- Prediction -->
+
+                    <div class="prediction-area">
+
+                        <div class="prediction">
+
+                            <span>
+                                PREDICTION
+                            </span>
+
+                            <h3>
+                                {{ prediction }}
+                            </h3>
+
+                        </div>
+
+
+                        <div class="confidence">
+
+                            <span>
+                                CONFIDENCE
+                            </span>
+
+                            <strong>
+                                {{ "%.2f"|format(confidence) }}%
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Confidence Bar -->
+
+                    <div class="progress-container">
+
+                        <progress
+                            class="confidence-progress"
+                            value="{{ confidence }}"
+                            max="100"
+                        >
+                        </progress>
+
+                    </div>
+
+
+                    <!-- Model Information -->
+
+                    <div class="model-details">
+
+                        <div>
+
+                            <span>
+                                MODEL
+                            </span>
+
+                            <strong>
+                                {{ model_info.get("model", "MobileNetV2") }}
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                INPUT
+                            </span>
+
+                            <strong>
+                                {{ model_info.get("input_size", "224 × 224") }}
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                PARAMETERS
+                            </span>
+
+                            <strong>
+                                {{ "{:,}".format(
+                                    model_info.get(
+                                        "total_parameters",
+                                        0
+                                    )
+                                ) }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Analyze Another -->
+
+                    <a
+                        href="/"
+                        class="another-button"
+                    >
+                        Analyze another image
+                    </a>
+
+
+                {% else %}
+
+                    <!-- Empty Analysis State -->
+
+                    <div class="empty-analysis">
+
+                        <div class="empty-icon">
+                            ✦
+                        </div>
+
+                        <h2>
+                            Your result will appear here
+                        </h2>
+
+                        <p>
+                            Upload an image to see the
+                            classification result and
+                            confidence score.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             Footer
+        ====================================================== -->
+
+        <footer>
+
+            <span>
+                PawLens
+            </span>
+
+            <span class="footer-dot">
+                ·
+            </span>
+
+            <span>
+                MobileNetV2
+            </span>
+
+        </footer>
+
+    </main>
+
+
+    <script
+        src="{{ url_for('static', filename='js/script.js') }}"
+    ></script>
+
+</body>
+
+</html>
